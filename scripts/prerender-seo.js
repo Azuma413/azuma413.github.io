@@ -258,6 +258,11 @@ for (const p of posts) {
   addSitemap(path, /^\d{4}-\d{2}-\d{2}/.test(p.date) ? p.date : undefined);
 }
 
+// Static application pages are copied from public/ by Vite.
+for (const path of ['/arxivcommentator/', '/arxivcommentator/privacy/', '/arxivcommentator/terms/']) {
+  addSitemap(path);
+}
+
 // ---------- sitemap.xml + robots.txt ----------
 
 const sitemapXml =

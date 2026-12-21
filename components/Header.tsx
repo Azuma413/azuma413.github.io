@@ -13,6 +13,7 @@ const Header: FC = () => {
     { href: '/#research', label: 'Research', section: 'research' },
     { href: '/#projects', label: 'Projects', section: 'projects' },
     { href: '/blog', label: 'Blog', section: null },
+    { href: 'https://azuma413.github.io/paper-talks/', label: 'Paper Talks', section: null },
     { href: '/#contact', label: 'Contact', section: 'contact' },
   ];
 
@@ -25,8 +26,12 @@ const Header: FC = () => {
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof navLinks[0]) => {
-    e.preventDefault();
     setIsOpen(false);
+    // 外部サイト（Paper Talks など）は通常のリンクとして開く
+    if (/^https?:\/\//.test(link.href)) {
+      return;
+    }
+    e.preventDefault();
 
     if (link.href === '/blog') {
       navigate('/blog');

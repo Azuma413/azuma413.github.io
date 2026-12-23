@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="gbOgzMa1wWrGbLrYAZq1SpwhBwtD-QqL5_ViY6jd5aI" />
+  <title>Challenge ATOM 2026 Grand Prize: PatchAssist, a Patch-Applying Robot | Kaneyoshi Hiratsuka</title>
+  <meta name="description" content="Led the technical development of PatchAssist, a bimanual VLA robot that applies pain-relief patches to a person's back and can be corrected by voice mid-motion. Won the Challenge ATOM Grand Prize with KUPAC." />
+  <meta name="keywords"
+    content="Kaneyoshi Hiratsuka, AI, Robotics, Machine Learning, Reinforcement Learning, Diffusion Models, PyTorch, ROS2, Research" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'Georgia', '"Times New Roman"', 'serif'],
+            heading: ['"Noto Serif JP"', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#fcfcfb',
+            ink: {
+              DEFAULT: '#1f2937',
+              light: '#475569',
+              muted: '#6b7280',
+              faint: '#94a3b8',
+            },
+            accent: {
+              DEFAULT: '#2f4a6b',
+              hover: '#22374f',
+              soft: '#eef2f7',
+            },
+            hair: '#e7e5e4',
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --grid-line: rgba(31, 41, 55, 0.045);
+      --grid-size: 28px;
+    }
+
+    html {
+      background-color: #fcfcfb;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      color: #1f2937;
+      background-color: #fcfcfb;
+      overflow-x: hidden;
+      /* Faint notebook / graph-paper grid */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: var(--grid-size) var(--grid-size);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Noto Serif JP', Georgia, serif;
+    }
+
+    ::selection {
+      background-color: #d6e0ec;
+    }
+
+    /* Light-theme prose for blog / detail pages */
+    .prose {
+      color: #374151;
+    }
+
+    .prose h1,
+    .prose h2,
+    .prose h3,
+    .prose h4,
+    .prose h5,
+    .prose h6 {
+      color: #1f2937;
+      font-family: 'Noto Serif JP', Georgia, serif;
+    }
+
+    .prose a {
+      color: #2f4a6b;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .prose a:hover {
+      color: #22374f;
+    }
+
+    .prose strong {
+      color: #1f2937;
+    }
+
+    .prose code {
+      color: #1f2937;
+      background-color: #f1f0ee;
+      padding: 0.2em 0.4em;
+      border-radius: 0.25rem;
+      font-size: 0.9em;
+    }
+
+    .prose pre {
+      background-color: #1f2937;
+      color: #f3f4f6;
+      padding: 1em;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .prose pre code {
+      color: #f3f4f6;
+      background-color: transparent;
+      padding: 0;
+    }
+
+    .prose blockquote {
+      color: #6b7280;
+      border-left-color: #cbd5e1;
+    }
+  </style>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.23.1",
+    "react-markdown": "https://esm.sh/react-markdown@9.0.1",
+    "remark-gfm": "https://esm.sh/remark-gfm@4.0.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-DcUHndya.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BYZTj3zW.css">
+  <link rel="canonical" href="https://azuma413.github.io/projects/challenge-atom-2026/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kaneyoshi Hiratsuka" />
+  <meta property="og:title" content="Challenge ATOM 2026 Grand Prize: PatchAssist, a Patch-Applying Robot | Kaneyoshi Hiratsuka" />
+  <meta property="og:description" content="Led the technical development of PatchAssist, a bimanual VLA robot that applies pain-relief patches to a person's back and can be corrected by voice mid-motion. Won the Challenge ATOM Grand Prize with KUPAC." />
+  <meta property="og:url" content="https://azuma413.github.io/projects/challenge-atom-2026/" />
+  <meta property="og:image" content="https://azuma413.github.io/images/news/challenge-atom-2026.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Challenge ATOM 2026 Grand Prize: PatchAssist, a Patch-Applying Robot | Kaneyoshi Hiratsuka" />
+  <meta name="twitter:description" content="Led the technical development of PatchAssist, a bimanual VLA robot that applies pain-relief patches to a person's back and can be corrected by voice mid-motion. Won the Challenge ATOM Grand Prize with KUPAC." />
+  <meta name="twitter:image" content="https://azuma413.github.io/images/news/challenge-atom-2026.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","headline":"Challenge ATOM 2026 Grand Prize: PatchAssist, a Patch-Applying Robot","name":"Challenge ATOM 2026 Grand Prize: PatchAssist, a Patch-Applying Robot","description":"Led the technical development of PatchAssist, a bimanual VLA robot that applies pain-relief patches to a person's back and can be corrected by voice mid-motion. Won the Challenge ATOM Grand Prize with KUPAC.","keywords":"VLA, Bimanual Manipulation, Deformable Objects, Physical AI, OpenArm, KUPAC","author":{"@type":"Person","name":"Kaneyoshi Hiratsuka"},"datePublished":"2026-12-22","url":"https://azuma413.github.io/projects/challenge-atom-2026/","publisher":{"@type":"Organization","name":"Challenge ATOM"}}</script>
+</head>
+
+<body class="bg-paper text-ink">
+  <div id="root"><main style="max-width:48rem;margin:0 auto;padding:6rem 1.5rem;font-family:sans-serif"><p>Project · Challenge ATOM · 2026-12-22</p><h1>Challenge ATOM 2026 Grand Prize: PatchAssist, a Patch-Applying Robot</h1><p>Led the technical development of PatchAssist, a bimanual VLA robot that applies pain-relief patches to a person's back and can be corrected by voice mid-motion. Won the Challenge ATOM Grand Prize with KUPAC.</p><div>Overview Our KUPAC team won the Grand Prize (Challenge ATOM大賞) at Challenge ATOM, a student contest for Physical AI that addresses the challenges of an aging society. I led the technical development. Our robot, PatchAssist , applies pain relief patches (湿布) to a person's back. You tell it where the patch should go, and you can correct it while it moves: &quot;a little more to the right.&quot; Demo Watch on YouTube Why patches? The idea came from interviews with older relatives of our team members, who told us they could not put a patch on their own back. It is a small task, but having to ask someone for help every time is a real burden. It may look like a comical job for a robot, but it combines several hard problems: Deformable object manipulation. A patch bends and wrinkles as it is handled. One sided adhesion. If the sticky side folds onto itself, the patch is ruined. Contact with a human body. The robot has to press firmly enough to make the patch stick, but gently enough for a person. How it works 1. The user says where the patch should go. A vision language model combines the request with the camera image and outputs a target bounding box. 2. Depth from the head camera turns that box into a 3D contact point, adjusted to stay within reach of both arms. 3. A fine tuned π0.5 policy generates the bimanual motion: the left hand places the patch, the right hand holds it down while the left peels off the backing, and the right hand then presses it flat. 4. The robot backs away and checks the result from the camera image. If the attempt failed, it checks whether it is still holding th…</div><p>#VLA #Bimanual Manipulation #Deformable Objects #Physical AI #OpenArm #KUPAC</p><p><a href="/">Kaneyoshi Hiratsuka</a></p></main></div>
+</body>
+
+</html>

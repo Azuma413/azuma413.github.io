@@ -7,6 +7,91 @@
 
 export const projectsData = [
   {
+    slug: 'challenge-atom-2026',
+    category: 'project',
+    date: '2026-12-22',
+    venue: 'Challenge ATOM',
+    title: 'Challenge ATOM 2026 Grand Prize: PatchAssist, a Patch-Applying Robot',
+    description:
+      'Led the technical development of PatchAssist, a bimanual VLA robot that applies pain-relief patches to a person\'s back and can be corrected by voice mid-motion. Won the Challenge ATOM Grand Prize with KUPAC.',
+    longDescription: `
+### Overview
+Our KUPAC team won the **Grand Prize (Challenge ATOM大賞)** at [Challenge ATOM](https://www.c-atom.tech/), a student contest for Physical AI that addresses the challenges of an aging society. I led the technical development.
+
+Our robot, **PatchAssist**, applies pain-relief patches (湿布) to a person's back. You tell it where the patch should go, and you can correct it while it moves: "a little more to the right."
+
+### Demo
+<iframe width="890" height="509" src="https://www.youtube.com/embed/1C7kjLE-_-8" title="湿布貼りロボット" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+[Watch on YouTube](https://youtu.be/1C7kjLE-_-8)
+
+### Why patches?
+The idea came from interviews with older relatives of our team members, who told us they could not put a patch on their own back. It is a small task, but having to ask someone for help every time is a real burden.
+
+It may look like a comical job for a robot, but it combines several hard problems:
+
+- **Deformable object manipulation.** A patch bends and wrinkles as it is handled.
+- **One-sided adhesion.** If the sticky side folds onto itself, the patch is ruined.
+- **Contact with a human body.** The robot has to press firmly enough to make the patch stick, but gently enough for a person.
+
+### How it works
+1. The user says where the patch should go. A vision-language model combines the request with the camera image and outputs a target bounding box.
+2. Depth from the head camera turns that box into a 3D contact point, adjusted to stay within reach of both arms.
+3. A fine-tuned **π0.5** policy generates the bimanual motion: the left hand places the patch, the right hand holds it down while the left peels off the backing, and the right hand then presses it flat.
+4. The robot backs away and checks the result from the camera image. If the attempt failed, it checks whether it is still holding the patch and retries when needed.
+
+If the user speaks during the motion, the robot pauses as soon as it detects speech, without waiting for transcription. It then updates the target, retreats, and replans.
+
+![PatchAssist architecture: a high-level VLM outputs a target bounding box, a π0.5 policy generates actions steered by a geometric reward, and low-level impedance control drives the OpenArm robot](/images/challenge-atom-2026/architecture.png)
+
+*System architecture (labels in Japanese).*
+
+### Improving the VLA
+We worked on the policy's behavior at both training time and inference time.
+
+**Training**
+- **Bounding-box conditioning.** The target box is drawn on the input image and also conditions the policy through FiLM.
+- **Binding loss.** We applied the binding loss from [ListenVLA](https://arxiv.org/abs/2610.16313) to the bounding box, encouraging the policy to follow the specified target.
+- **Proprioceptive memory.** Following [AIRoA-0](https://arxiv.org/abs/2611.03815), the policy also receives a history of joint states.
+
+**Inference and control**
+- **Steering with VLS.** Based on [VLS](https://arxiv.org/abs/2602.03973), the gradient of a geometric reward steers action generation toward the target. The reward uses forward kinematics to measure the distance between the hand and the 3D target.
+- **Impedance control.** Gravity-compensated impedance control handles contact, while a safety layer monitors joint angles, velocities, and tracking.
+
+We collected 96 demonstrations by VR teleoperation, trained on 65 annotated episodes, and fine-tuned the full model for 20,000 steps.
+
+### System
+| Component | Role |
+| --- | --- |
+| OpenArm 2.0 | Two 7-DoF arms with grippers; a cushion on the right gripper presses the patch |
+| ZED Mini | Head-mounted stereo depth camera |
+| Wrist cameras | Right: motion generation. Left: checking the grip on the patch |
+| RTX 5090 workstation | VLA inference, image processing, and robot control |
+| ReazonSpeech / VOICEVOX | Japanese speech recognition / spoken replies |
+| dora-rs | Dataflow connecting sensors, inference, and control |
+
+### Where it stands
+On a mannequin, the real robot runs the whole sequence from spoken request to applied patch, and can change its target and resume when corrected mid-motion.
+
+Before it can help real people, we still need safety evaluation on the human body, support for different body shapes and postures, quantitative measurement of success rate and placement accuracy, and faster responses to voice corrections.
+
+![Astro Boy statue beside the Challenge ATOM message panel at the venue](/images/challenge-atom-2026/venue.jpg)
+
+*At the Challenge ATOM venue.*
+
+### Team
+PatchAssist was built by eight KUPAC members from Kyoto University, Waseda University, and Nara Institute of Science and Technology. Thank you to everyone on the team!
+
+### Related links
+- [Challenge ATOM official website](https://www.c-atom.tech/)
+- [Feature article 1: 「もう少し右」に応えるロボット 湿布貼りから始まるフィジカルAI](https://www.c-atom.tech/post/%E3%80%8C%E3%82%82%E3%81%86%E5%B0%91%E3%81%97%E5%8F%B3%E3%80%8D%E3%81%AB%E5%BF%9C%E3%81%88%E3%82%8B%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88-%E6%B9%BF%E5%B8%83%E8%B2%BC%E3%82%8A%E3%81%8B%E3%82%89%E5%A7%8B%E3%81%BE%E3%82%8B%E3%83%95%E3%82%A3%E3%82%B8%E3%82%AB%E3%83%ABai)
+- [Feature article 2: 「あ、そこそこ、もうちょっと上！」を学習中。湿布貼りロボット開発記](https://www.c-atom.tech/post/%E3%80%8C%E3%81%82%E3%80%81%E3%81%9D%E3%81%93%E3%81%9D%E3%81%93%E3%80%81%E3%82%82%E3%81%86%E3%81%A1%E3%82%87%E3%81%A3%E3%81%A8%E4%B8%8A%EF%BC%81%E3%80%8D%E3%82%92%E5%AD%A6%E7%BF%92%E4%B8%AD%E3%80%82%E6%B9%BF%E5%B8%83%E8%B2%BC%E3%82%8A%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E9%96%8B%E7%99%BA%E8%A8%98)
+`,
+    imageUrl: '/images/news/challenge-atom-2026.jpg',
+    tags: ['VLA', 'Bimanual Manipulation', 'Deformable Objects', 'Physical AI', 'OpenArm', 'KUPAC'],
+  },
+
+  {
     slug: 'verify-act-distill',
     category: 'research',
     date: '2026-10-10',

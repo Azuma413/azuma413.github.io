@@ -17,6 +17,11 @@ export const MAX_NEWS_ITEMS = 10;
 
 export const newsData = [
   {
+    date: '2026-12-22',
+    title: 'Won the Grand Prize (Challenge ATOM大賞) at Challenge ATOM with KUPAC\'s patch-applying robot, PatchAssist.',
+    image: '/images/news/challenge-atom-2026.jpg',
+  },
+  {
     date: '2026-11-14',
     title: 'Attended the mid-term review meeting of the AIST "Kakusei" Project (覚醒プロジェクト 中間報告会).',
     image: '/images/news/kakusei-midterm-2026.jpg',

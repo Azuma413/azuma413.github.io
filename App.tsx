@@ -12,6 +12,7 @@ import ProjectDetailPage from './components/ProjectDetailPage';
 import S2A2Page from './components/S2A2Page';
 import GatedVLAPage from './components/GatedVLAPage';
 import MIKUPage from './components/MIKUPage';
+import HatsunePage from './components/HatsunePage';
 
 const Home: FC = () => (
   <>
@@ -45,6 +46,7 @@ const App: FC = () => {
           <Route path="/projects/s2a2" element={<S2A2Page />} />
           <Route path="/projects/gatedvla" element={<GatedVLAPage />} />
           <Route path="/projects/miku" element={<MIKUPage />} />
+          <Route path="/projects/hatsune" element={<HatsunePage />} />
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         </Routes>
       </main>

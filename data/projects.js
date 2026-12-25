@@ -92,6 +92,36 @@ PatchAssist was built by eight KUPAC members from Kyoto University, Waseda Unive
   },
 
   {
+    slug: 'hatsune',
+    category: 'research',
+    date: '2026-12-21',
+    venue: 'ArXiv',
+    title: 'HATSUNE: Human-Reset-Aware Temporally Local Residual Policy for Online VLA Adaptation',
+    description:
+      'Online RL for a frozen VLA that learns only in the grasp segment, with a dense geometric reward and reverse-replay retries. Raises mean success on six LIBERO-Plus tasks from 55% to 84% within four human resets.',
+    // NOTE: /projects/hatsune is rendered by components/HatsunePage.tsx (a dedicated
+    // paper-style page), not by the generic Markdown detail page. This
+    // longDescription is what the build-time SEO prerender indexes.
+    longDescription: `
+### Abstract
+Vision-language-action (VLA) models provide a promising foundation for generalist robotic manipulation, yet their adaptation through online reinforcement learning remains costly in robot interactions and human resets. We present **HATSUNE**, a temporally localized residual policy learning framework that concentrates learning on grasp segments identified through the VLA's own action predictions. Temporal localization enables dense geometric feedback and autonomous retries through reverse replay, while preserving pretrained behaviors outside the targeted segments.
+
+### Method
+- **Grasp segment.** The VLA's own gripper command opens the segment. A residual policy edits the frozen VLA's actions only there.
+- **Reverse-replay retries.** After an attempt, the robot replays its actions in reverse and tries the grasp again without a human reset.
+- **Dense geometric reward.** The clearance of the object between the fingertips, computed from RGB-D images, scores every step before the fingers close.
+
+### Results
+On six LIBERO-Plus tasks, HATSUNE raises success within four human resets and outperforms DSRL and EXPO-FT by 14 to 63 points on five tasks.
+
+### Links
+- Paper / arXiv: [arXiv:2612.34118](https://arxiv.org/abs/2612.34118)
+`,
+    imageUrl: '/images/hatsune/og.png',
+    tags: ['VLA', 'Reinforcement Learning', 'Residual Policy', 'Grasping', 'LIBERO-Plus'],
+  },
+
+  {
     slug: 'miku',
     category: 'research',
     date: '2026-11-30',

@@ -24,7 +24,8 @@ const AnimatedDiv: FC<AnimatedDivProps> = ({ children, className = '', delay = 0
       {
         root: null,
         rootMargin: '0px',
-        threshold: 0.1,
+        // 0, not a fraction: 10% of an article taller than ten screens never fits on a phone.
+        threshold: 0,
       }
     );
 

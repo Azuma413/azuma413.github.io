@@ -92,6 +92,37 @@ PatchAssist was built by eight KUPAC members from Kyoto University, Waseda Unive
   },
 
   {
+    slug: 'miku',
+    category: 'research',
+    date: '2026-11-30',
+    venue: 'ArXiv',
+    title: 'MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering',
+    description:
+      'A memory for frozen VLAs that stores each human correction with its latent state and replays it at similar states. One corrected episode raises mean success on new initial states from 24% to 68% without a gradient step.',
+    // NOTE: /projects/miku is rendered by components/MIKUPage.tsx (a dedicated
+    // paper-style page), not by the generic Markdown detail page. This
+    // longDescription is what the build-time SEO prerender indexes.
+    longDescription: `
+**Kaneyoshi Hiratsuka, Satoshi Yamamori, Jun Morimoto** — Kyoto University.
+
+### Overview
+Vision-language-action (VLA) policies still fail under modest scene changes, yet a human who watches can often correct them on the spot. Such a correction acts only at the moment it is given, and keeping it requires fine-tuning, which delays every correction by a training run.
+
+**MIKU** (Memorizing Interventions for Knowledge Utilization) follows from the hypothesis that a human correction remains valid at states similar to the one where it was given. It stores each intervention as a pair of a latent key from the policy's own backbone and the operator's direction. When a stored key lies close enough to the current state, MIKU writes its direction into the sampling noise of the frozen policy again.
+
+### Results
+On six perturbed LIBERO-plus manipulation tasks with a frozen π0.5 policy, a single corrected episode raises the mean success rate on new initial states from **24% to 68%** without a gradient step. This matches fine-tuning with 5,000 steps on the same episode. A random direction written at the same moments reaches only 29%.
+
+### Links
+- Paper / arXiv: [arXiv:2612.00519](https://arxiv.org/abs/2612.00519)
+- Base policy: [Azuma413/pi05-libero-selfrollout-lora](https://huggingface.co/Azuma413/pi05-libero-selfrollout-lora)
+- Training data of the base policy: [Azuma413/libero-pi05-success-rollouts](https://huggingface.co/datasets/Azuma413/libero-pi05-success-rollouts)
+`,
+    imageUrl: '/images/miku/og.png',
+    tags: ['VLA', 'Human Intervention', 'Flow Matching', 'Retrieval', 'Training-Free Adaptation', 'LIBERO-plus'],
+  },
+
+  {
     slug: 'verify-act-distill',
     category: 'research',
     date: '2026-10-10',

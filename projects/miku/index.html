@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="gbOgzMa1wWrGbLrYAZq1SpwhBwtD-QqL5_ViY6jd5aI" />
+  <title>MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering | Kaneyoshi Hiratsuka</title>
+  <meta name="description" content="A memory for frozen VLAs that stores each human correction with its latent state and replays it at similar states. One corrected episode raises mean success on new initial states from 24% to 68% without a gradient step." />
+  <meta name="keywords"
+    content="Kaneyoshi Hiratsuka, AI, Robotics, Machine Learning, Reinforcement Learning, Diffusion Models, PyTorch, ROS2, Research" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'Georgia', '"Times New Roman"', 'serif'],
+            heading: ['"Noto Serif JP"', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#fcfcfb',
+            ink: {
+              DEFAULT: '#1f2937',
+              light: '#475569',
+              muted: '#6b7280',
+              faint: '#94a3b8',
+            },
+            accent: {
+              DEFAULT: '#2f4a6b',
+              hover: '#22374f',
+              soft: '#eef2f7',
+            },
+            hair: '#e7e5e4',
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --grid-line: rgba(31, 41, 55, 0.045);
+      --grid-size: 28px;
+    }
+
+    html {
+      background-color: #fcfcfb;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      color: #1f2937;
+      background-color: #fcfcfb;
+      overflow-x: hidden;
+      /* Faint notebook / graph-paper grid */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: var(--grid-size) var(--grid-size);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Noto Serif JP', Georgia, serif;
+    }
+
+    ::selection {
+      background-color: #d6e0ec;
+    }
+
+    /* Light-theme prose for blog / detail pages */
+    .prose {
+      color: #374151;
+    }
+
+    .prose h1,
+    .prose h2,
+    .prose h3,
+    .prose h4,
+    .prose h5,
+    .prose h6 {
+      color: #1f2937;
+      font-family: 'Noto Serif JP', Georgia, serif;
+    }
+
+    .prose a {
+      color: #2f4a6b;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .prose a:hover {
+      color: #22374f;
+    }
+
+    .prose strong {
+      color: #1f2937;
+    }
+
+    .prose code {
+      color: #1f2937;
+      background-color: #f1f0ee;
+      padding: 0.2em 0.4em;
+      border-radius: 0.25rem;
+      font-size: 0.9em;
+    }
+
+    .prose pre {
+      background-color: #1f2937;
+      color: #f3f4f6;
+      padding: 1em;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .prose pre code {
+      color: #f3f4f6;
+      background-color: transparent;
+      padding: 0;
+    }
+
+    .prose blockquote {
+      color: #6b7280;
+      border-left-color: #cbd5e1;
+    }
+  </style>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.23.1",
+    "react-markdown": "https://esm.sh/react-markdown@9.0.1",
+    "remark-gfm": "https://esm.sh/remark-gfm@4.0.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-YdwLCLUL.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BYZTj3zW.css">
+  <link rel="canonical" href="https://azuma413.github.io/projects/miku/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kaneyoshi Hiratsuka" />
+  <meta property="og:title" content="MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering | Kaneyoshi Hiratsuka" />
+  <meta property="og:description" content="A memory for frozen VLAs that stores each human correction with its latent state and replays it at similar states. One corrected episode raises mean success on new initial states from 24% to 68% without a gradient step." />
+  <meta property="og:url" content="https://azuma413.github.io/projects/miku/" />
+  <meta property="og:image" content="https://azuma413.github.io/images/miku/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering | Kaneyoshi Hiratsuka" />
+  <meta name="twitter:description" content="A memory for frozen VLAs that stores each human correction with its latent state and replays it at similar states. One corrected episode raises mean success on new initial states from 24% to 68% without a gradient step." />
+  <meta name="twitter:image" content="https://azuma413.github.io/images/miku/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering","name":"MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering","description":"A memory for frozen VLAs that stores each human correction with its latent state and replays it at similar states. One corrected episode raises mean success on new initial states from 24% to 68% without a gradient step.","keywords":"VLA, Human Intervention, Flow Matching, Retrieval, Training-Free Adaptation, LIBERO-plus","author":{"@type":"Person","name":"Kaneyoshi Hiratsuka"},"datePublished":"2026-11-30","url":"https://azuma413.github.io/projects/miku/","publisher":{"@type":"Organization","name":"ArXiv"}}</script>
+</head>
+
+<body class="bg-paper text-ink">
+  <div id="root"><main style="max-width:48rem;margin:0 auto;padding:6rem 1.5rem;font-family:sans-serif"><p>Research · ArXiv · 2026-11-30</p><h1>MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering</h1><p>A memory for frozen VLAs that stores each human correction with its latent state and replays it at similar states. One corrected episode raises mean success on new initial states from 24% to 68% without a gradient step.</p><div>Kaneyoshi Hiratsuka, Satoshi Yamamori, Jun Morimoto — Kyoto University. Overview Vision language action (VLA) policies still fail under modest scene changes, yet a human who watches can often correct them on the spot. Such a correction acts only at the moment it is given, and keeping it requires fine tuning, which delays every correction by a training run. MIKU (Memorizing Interventions for Knowledge Utilization) follows from the hypothesis that a human correction remains valid at states similar to the one where it was given. It stores each intervention as a pair of a latent key from the policy's own backbone and the operator's direction. When a stored key lies close enough to the current state, MIKU writes its direction into the sampling noise of the frozen policy again. Results On six perturbed LIBERO plus manipulation tasks with a frozen π0.5 policy, a single corrected episode raises the mean success rate on new initial states from 24% to 68% without a gradient step. This matches fine tuning with 5,000 steps on the same episode. A random direction written at the same moments reaches only 29%. Links Paper / arXiv: arXiv:2612.00519 Base policy: Azuma413/pi05 libero selfrollout lora Training data of the base policy: Azuma413/libero pi05 success rollouts</div><p>#VLA #Human Intervention #Flow Matching #Retrieval #Training-Free Adaptation #LIBERO-plus</p><p><a href="/">Kaneyoshi Hiratsuka</a></p></main></div>
+</body>
+
+</html>
